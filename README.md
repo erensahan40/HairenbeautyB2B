@@ -10,7 +10,20 @@ Professioneel B2B Shopify-thema voor een haircare-producten leverancier. Geschik
 - **Nederlands + Engels**: Vertalingen in `locales/nl.json` en `locales/en.default.json`
 - **Responsive**: Mobiel, tablet en desktop
 
-## Installatie in Shopify
+## Importeren via Git (GitHub)
+
+1. **Nieuwe repository op GitHub**: [github.com/new](https://github.com/new) → naam bijv. `HairenbeautyB2B` → Create repository (geen README/ .gitignore toevoegen).
+2. **Remote toevoegen en pushen** (vervang `JOUW-GEBRUIKERSNAAM` en `HairenbeautyB2B` door jouw repo):
+
+   ```bash
+   cd c:\Projects\HairenbeautyB2B
+   git remote add origin https://github.com/JOUW-GEBRUIKERSNAAM/HairenbeautyB2B.git
+   git push -u origin main
+   ```
+
+3. **Shopify importeren vanuit Git**: In Shopify Admin → Online Store → Themes → Add theme → **Connect from GitHub**. Koppel je GitHub-account, kies de repo en branch (`main`). Daarna kun je het thema bewerken en publiceren.
+
+## Installatie in Shopify (ZIP)
 
 1. **ZIP maken**: Comprimeer de map `HairenbeautyB2B` (zodat in de zip o.a. `config/`, `layout/`, `sections/`, `templates/`, `assets/`, `snippets/`, `locales/` zitten).
 2. **Theme uploaden**: In Shopify Admin → **Online Store** → **Themes** → **Add theme** → **Upload ZIP**.
