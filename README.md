@@ -13,11 +13,11 @@ Professioneel B2B Shopify-thema voor een haircare-producten leverancier. Geschik
 ## Importeren via Git (GitHub)
 
 1. **Nieuwe repository op GitHub**: [github.com/new](https://github.com/new) → naam bijv. `HairenbeautyB2B` → Create repository (geen README/ .gitignore toevoegen).
-2. **Remote toevoegen en pushen** (vervang `JOUW-GEBRUIKERSNAAM` en `HairenbeautyB2B` door jouw repo):
+2. **Remote toevoegen en pushen** (als je dat nog niet deed):
 
    ```bash
    cd c:\Projects\HairenbeautyB2B
-   git remote add origin https://github.com/JOUW-GEBRUIKERSNAAM/HairenbeautyB2B.git
+   git remote add origin https://github.com/erensahan40/HairenbeautyB2B.git
    git push -u origin main
    ```
 
