@@ -1,0 +1,78 @@
+{%- if section.blocks.size > 0 -%}
+  <style>
+    #shopify-section-{{ section.id }} .announcement-bar {
+      --announcement-bg: {{ section.settings.background }};
+      --announcement-color: {{ section.settings.text_color }};
+    }
+  </style>
+  <div class="announcement-bar" role="region" aria-label="{{ 'sections.announcement.label' | t }}" data-section-id="{{ section.id }}">
+    <div class="announcement-bar__inner page-width">
+      {%- for block in section.blocks -%}
+        <div class="announcement-bar__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}
+            <a href="{{ block.settings.link }}" class="announcement-bar__link">{{ block.settings.text }}</a>
+          {%- else -%}
+            <span class="announcement-bar__text">{{ block.settings.text }}</span>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Aankondigingsbalk",
+  "class": "section-announcement-bar",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Achtergrondkleur",
+      "default": "#1a1a2e"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Tekstkleur",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Bericht",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Tekst",
+          "default": "Voor 23:59 besteld, morgen in huis*"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (optioneel)"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "message",
+        "settings": { "text": "Voor 23:59 besteld, morgen in huis*" }
+      },
+      {
+        "type": "message",
+        "settings": { "text": "Gratis verzending vanaf €32,50 (excl. btw)*" }
+      },
+      {
+        "type": "message",
+        "settings": { "text": "Kapper of salon? Klik hier!", "link": "/pages/contact" }
+      }
+    ]
+  }
+}
+{% endschema %}

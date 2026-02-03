@@ -4,7 +4,7 @@
 -%}
 
 <header class="header{% if settings.header_sticky %} header--sticky{% endif %}" data-section-id="{{ section.id }}">
-  <div class="header__inner page-width">
+  <div class="header__top page-width">
     <a href="{{ routes.root_url }}" class="header__logo" aria-label="{{ shop.name }}">
       {% if section.settings.logo != blank %}
         <img
@@ -20,7 +20,52 @@
       {% endif %}
     </a>
 
-    <nav class="header__nav" aria-label="Hoofdnavigatie">
+    {% if section.settings.show_search %}
+      <div class="header__search">
+        <form action="{{ routes.search_url }}" method="get" role="search" class="header__search-form">
+          <input type="search" name="q" placeholder="{{ 'search.placeholder' | t }}" class="header__search-input" aria-label="{{ 'search.placeholder' | t }}">
+          <button type="submit" class="header__search-btn" aria-label="{{ 'search.submit' | t }}">{% render 'icon-search' %}</button>
+        </form>
+      </div>
+    {% endif %}
+
+    <div class="header__right">
+      {% if section.settings.trust_badge_text != blank %}
+        <div class="header__trust">
+          {% if section.settings.trust_badge_image != blank %}
+            <img src="{{ section.settings.trust_badge_image | image_url: width: 80 }}" alt="" width="80" height="24" loading="lazy" class="header__trust-image">
+          {% endif %}
+          <span class="header__trust-text">{{ section.settings.trust_badge_text }}</span>
+        </div>
+      {% endif %}
+      {% if shop.customer_accounts_enabled %}
+        <a href="{{ routes.account_url }}" class="header__icon-link header__account-link" aria-label="Account">
+          {% render 'icon-account' %}
+          <span class="header__account-label">{{ 'customer.login.sign_in' | t }}</span>
+        </a>
+      {% endif %}
+      <a href="{{ routes.cart_url }}" class="header__icon-link header__cart-link" aria-label="Winkelwagen">
+        {% render 'icon-cart' %}
+        <span class="header__cart-wrap">
+          <span class="header__cart-count" data-cart-count>{{ cart.item_count }}</span>
+          {% if section.settings.show_cart_price %}
+            <span class="header__cart-price">{{ cart.total_price | money }}</span>
+          {% endif %}
+          {% if section.settings.cart_subtitle != blank %}
+            <span class="header__cart-subtitle">{{ section.settings.cart_subtitle }}</span>
+          {% endif %}
+        </span>
+        <span class="visually-hidden">Winkelwagen ({{ cart.item_count }} items)</span>
+      </a>
+    </div>
+
+    <button type="button" class="header__mobile-toggle" aria-label="Menu openen" data-mobile-menu-toggle>
+      {% render 'icon-menu' %}
+    </button>
+  </div>
+
+  <div class="header__nav-bar">
+    <nav class="header__nav page-width" aria-label="Hoofdnavigatie">
       <ul class="header__menu list-unstyled">
         {% for link in linklists[menu].links %}
           <li class="header__menu-item{% if link.links != blank %} has-dropdown{% endif %}">
@@ -40,24 +85,6 @@
         {% endfor %}
       </ul>
     </nav>
-
-    <div class="header__actions">
-      {% if shop.customer_accounts_enabled %}
-        <a href="{{ routes.account_url }}" class="header__icon-link" aria-label="Account">
-          {% render 'icon-account' %}
-          <span class="visually-hidden">Account</span>
-        </a>
-      {% endif %}
-      <a href="{{ routes.cart_url }}" class="header__icon-link header__cart-link" aria-label="Winkelwagen">
-        {% render 'icon-cart' %}
-        <span class="header__cart-count" data-cart-count>{{ cart.item_count }}</span>
-        <span class="visually-hidden">Winkelwagen ({{ cart.item_count }} items)</span>
-      </a>
-    </div>
-
-    <button type="button" class="header__mobile-toggle" aria-label="Menu openen" data-mobile-menu-toggle>
-      {% render 'icon-menu' %}
-    </button>
   </div>
 
   <div class="header__mobile-drawer" data-mobile-drawer aria-hidden="true">
@@ -65,6 +92,12 @@
       <button type="button" class="header__mobile-close" aria-label="Menu sluiten" data-mobile-menu-close>
         {% render 'icon-close' %}
       </button>
+      {% if section.settings.show_search %}
+        <form action="{{ routes.search_url }}" method="get" class="header__mobile-search">
+          <input type="search" name="q" placeholder="{{ 'search.placeholder' | t }}" class="header__mobile-search-input">
+          <button type="submit" class="button button--small">{{ 'search.submit' | t }}</button>
+        </form>
+      {% endif %}
       <nav class="header__mobile-nav">
         {% for link in linklists[menu].links %}
           <a href="{{ link.url }}" class="header__mobile-link">{{ link.title }}</a>
@@ -101,6 +134,35 @@
       "id": "menu",
       "label": "Menu",
       "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Toon zoekbalk",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart_price",
+      "label": "Toon winkelwagenbedrag",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cart_subtitle",
+      "label": "Tekst onder winkelwagen (bijv. B2B)",
+      "default": "Prijzen zijn excl. btw"
+    },
+    {
+      "type": "text",
+      "id": "trust_badge_text",
+      "label": "Trust badge tekst (bijv. Trustpilot)",
+      "default": "Uitstekend"
+    },
+    {
+      "type": "image_picker",
+      "id": "trust_badge_image",
+      "label": "Trust badge afbeelding (optioneel)"
     }
   ]
 }

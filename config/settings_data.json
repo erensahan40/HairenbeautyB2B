@@ -21,9 +21,27 @@
     "b2b_contact_email": "b2b@hairenbeauty.nl",
     "b2b_contact_phone": "",
     "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "background": "#1a1a2e",
+          "text_color": "#ffffff"
+        },
+        "blocks": {
+          "msg1": { "type": "message", "settings": { "text": "Voor 23:59 besteld, morgen in huis*" } },
+          "msg2": { "type": "message", "settings": { "text": "Gratis verzending vanaf €32,50 (excl. btw)*" } },
+          "msg3": { "type": "message", "settings": { "text": "Kapper of salon? Klik hier!", "link": "" } }
+        },
+        "block_order": ["msg1", "msg2", "msg3"]
+      },
       "header": {
         "type": "header",
-        "settings": {}
+        "settings": {
+          "show_search": true,
+          "show_cart_price": true,
+          "cart_subtitle": "Prijzen zijn excl. btw",
+          "trust_badge_text": "Uitstekend"
+        }
       },
       "footer": {
         "type": "footer",

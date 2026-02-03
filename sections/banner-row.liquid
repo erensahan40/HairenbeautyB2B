@@ -1,0 +1,50 @@
+<div class="banner-row section-banner-row" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <div class="banner-row__grid banner-row__grid--{{ section.blocks.size }}">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.link | default: '#' }}" class="banner-row__item" {{ block.shopify_attributes }}>
+          {% if block.settings.image != blank %}
+            <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.title | escape }}" width="600" loading="lazy" class="banner-row__image">
+          {% else %}
+            <div class="banner-row__placeholder">{{ 'image' | placeholder_svg_tag }}</div>
+          {% endif %}
+          <div class="banner-row__overlay">
+            {% if block.settings.title != blank %}<h3 class="banner-row__title">{{ block.settings.title }}</h3>{% endif %}
+            {% if block.settings.subtitle != blank %}<p class="banner-row__subtitle">{{ block.settings.subtitle }}</p>{% endif %}
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Bannerrij",
+  "class": "section-banner-row",
+  "max_blocks": 6,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Afbeelding" },
+        { "type": "text", "id": "title", "label": "Titel" },
+        { "type": "text", "id": "subtitle", "label": "Subtitel" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bannerrij",
+      "blocks": [
+        { "type": "banner", "settings": { "title": "Merken" } },
+        { "type": "banner", "settings": { "title": "Haarproducten" } },
+        { "type": "banner", "settings": { "title": "Sale" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

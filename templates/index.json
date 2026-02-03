@@ -1,16 +1,56 @@
 {
   "sections": {
-    "hero": {
-      "type": "hero",
+    "promo-grid": {
+      "type": "promo-grid",
+      "blocks": {
+        "hero": {
+          "type": "hero",
+          "settings": {
+            "title": "Scherpe prijzen",
+            "subtitle": "Aanbieding",
+            "text": "Wij zijn genomineerd! Stem jij op ons?",
+            "button_label": "Bekijk aanbiedingen"
+          }
+        },
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "title": "App Only Deals",
+            "text": "Download de app — Elke maand unieke deals"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "title": "Actie",
+            "text": "Gratis product bij besteding vanaf €70"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "title": "Professionele Haarverzorging",
+            "text": "L'Oréal, Schwarzkopf, Wella en meer"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "title": "Stylingproducten",
+            "text": "1500+ producten van A-merken"
+          }
+        }
+      },
+      "block_order": ["hero", "card-1", "card-2", "card-3", "card-4"]
+    },
+    "heading-with-products": {
+      "type": "heading-with-products",
       "settings": {
-        "subtitle": "B2B Partner",
-        "title": "Professionele Haircare voor uw Salon",
-        "text": "<p>Kwaliteitsproducten tegen groothandelsprijzen. Bestel eenvoudig in bulk voor uw kapsalon of beauty business.</p>",
-        "button_label": "Bekijk collectie",
-        "content_position": "center",
-        "text_align": "center",
-        "height": 60,
-        "overlay_opacity": 40
+        "title": "Geselecteerd voor jou",
+        "products_to_show": 4,
+        "button_label": "Bekijk meer",
+        "show_vendor": true,
+        "show_quick_add": true
       }
     },
     "featured-collection": {
@@ -22,6 +62,37 @@
         "show_vendor": true,
         "show_quick_add": true
       }
+    },
+    "image-with-text": {
+      "type": "image-with-text",
+      "settings": {
+        "title": "Professionele producten voor uw salon",
+        "text": "<p>Als B2B-leverancier bieden we een breed assortiment aan professionele haircare. Scherpe prijzen, betrouwbare levering en advies op maat voor kapsalons en beauty professionals.</p>",
+        "button_label": "Meer informatie",
+        "layout": "image-left"
+      }
+    },
+    "banner-row": {
+      "type": "banner-row",
+      "blocks": {
+        "b1": { "type": "banner", "settings": { "title": "Merken" } },
+        "b2": { "type": "banner", "settings": { "title": "Haarproducten" } },
+        "b3": { "type": "banner", "settings": { "title": "Sale" } },
+        "b4": { "type": "banner", "settings": { "title": "Nieuw" } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"]
+    },
+    "logo-bar": {
+      "type": "logo-bar",
+      "settings": {
+        "title": "Onze merken"
+      },
+      "blocks": {
+        "l1": { "type": "logo", "settings": { "title": "Merk 1" } },
+        "l2": { "type": "logo", "settings": { "title": "Merk 2" } },
+        "l3": { "type": "logo", "settings": { "title": "Merk 3" } }
+      },
+      "block_order": ["l1", "l2", "l3"]
     },
     "rich-text": {
       "type": "rich-text",
@@ -39,12 +110,20 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>Als B2B-leverancier bieden we professionele haircare producten voor kapsalons en beauty professionals. Scherpe prijzen, betrouwbare levering en advies op maat.</p>"
+            "text": "<p>Professionele haircare producten voor kapsalons en beauty professionals. Scherpe prijzen, betrouwbare levering en advies op maat.</p>"
           }
         }
       },
       "block_order": ["heading", "text"]
     }
   },
-  "order": ["hero", "featured-collection", "rich-text"]
+  "order": [
+    "promo-grid",
+    "heading-with-products",
+    "featured-collection",
+    "image-with-text",
+    "banner-row",
+    "logo-bar",
+    "rich-text"
+  ]
 }

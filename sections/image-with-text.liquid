@@ -1,0 +1,47 @@
+<div class="image-with-text section-image-with-text" data-section-id="{{ section.id }}">
+  <div class="image-with-text__grid page-width image-with-text__grid--{{ section.settings.layout }}">
+    <div class="image-with-text__media">
+      {% if section.settings.image != blank %}
+        <img src="{{ section.settings.image | image_url: width: 800 }}" alt="{{ section.settings.image.alt | default: section.settings.title }}" width="800" loading="lazy">
+      {% else %}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'image-with-text__placeholder' }}
+      {% endif %}
+    </div>
+    <div class="image-with-text__content">
+      {% if section.settings.subtitle != blank %}<p class="image-with-text__subtitle">{{ section.settings.subtitle }}</p>{% endif %}
+      {% if section.settings.title != blank %}<h2 class="image-with-text__title">{{ section.settings.title }}</h2>{% endif %}
+      <div class="image-with-text__text rte">{{ section.settings.text }}</div>
+      {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+        <a href="{{ section.settings.button_link }}" class="button button--primary">{{ section.settings.button_label }}</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Afbeelding met tekst",
+  "class": "section-image-with-text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Afbeelding" },
+    { "type": "text", "id": "subtitle", "label": "Subtitel" },
+    { "type": "text", "id": "title", "label": "Titel" },
+    { "type": "richtext", "id": "text", "label": "Tekst" },
+    { "type": "text", "id": "button_label", "label": "Knoptekst" },
+    { "type": "url", "id": "button_link", "label": "Knoplink" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "image-left", "label": "Afbeelding links" },
+        { "value": "image-right", "label": "Afbeelding rechts" }
+      ],
+      "default": "image-left"
+    }
+  ],
+  "presets": [
+    { "name": "Afbeelding met tekst" }
+  ]
+}
+{% endschema %}

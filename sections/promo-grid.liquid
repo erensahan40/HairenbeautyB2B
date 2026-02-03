@@ -1,0 +1,85 @@
+{%- comment -%} Haibu-style: 1 large banner + 4 promo cards {%- endcomment -%}
+<div class="promo-grid section-promo-grid page-width" data-section-id="{{ section.id }}">
+  <div class="promo-grid__layout">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'hero' -%}
+          <div class="promo-grid__hero" {{ block.shopify_attributes }}>
+            <a href="{{ block.settings.link | default: '#' }}" class="promo-grid__card promo-grid__card--large">
+              {% if block.settings.image != blank %}
+                <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" width="800" loading="lazy" class="promo-grid__image">
+              {% else %}
+                <div class="promo-grid__placeholder">{{ 'lifestyle-1' | placeholder_svg_tag }}</div>
+              {% endif %}
+              <div class="promo-grid__overlay">
+                {% if block.settings.subtitle != blank %}<p class="promo-grid__subtitle">{{ block.settings.subtitle }}</p>{% endif %}
+                {% if block.settings.title != blank %}<h2 class="promo-grid__title">{{ block.settings.title }}</h2>{% endif %}
+                {% if block.settings.text != blank %}<p class="promo-grid__text">{{ block.settings.text }}</p>{% endif %}
+                {% if block.settings.button_label != blank %}<span class="promo-grid__button button button--secondary button--small">{{ block.settings.button_label }}</span>{% endif %}
+              </div>
+            </a>
+          </div>
+        {%- when 'card' -%}
+          <div class="promo-grid__card-wrap" {{ block.shopify_attributes }}>
+            <a href="{{ block.settings.link | default: '#' }}" class="promo-grid__card">
+              {% if block.settings.image != blank %}
+                <img src="{{ block.settings.image | image_url: width: 400 }}" alt="{{ block.settings.title | escape }}" width="400" loading="lazy" class="promo-grid__image">
+              {% else %}
+                <div class="promo-grid__placeholder">{{ 'image' | placeholder_svg_tag }}</div>
+              {% endif %}
+              <div class="promo-grid__content">
+                {% if block.settings.title != blank %}<h3 class="promo-grid__card-title">{{ block.settings.title }}</h3>{% endif %}
+                {% if block.settings.text != blank %}<p class="promo-grid__card-text">{{ block.settings.text }}</p>{% endif %}
+              </div>
+            </a>
+          </div>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Promo grid",
+  "class": "section-promo-grid",
+  "max_blocks": 5,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "hero",
+      "name": "Grote banner",
+      "limit": 1,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Afbeelding" },
+        { "type": "text", "id": "subtitle", "label": "Subtitel" },
+        { "type": "text", "id": "title", "label": "Titel", "default": "Scherpe prijzen" },
+        { "type": "textarea", "id": "text", "label": "Tekst" },
+        { "type": "text", "id": "button_label", "label": "Knoptekst" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    },
+    {
+      "type": "card",
+      "name": "Promo kaart",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Afbeelding" },
+        { "type": "text", "id": "title", "label": "Titel", "default": "Actie" },
+        { "type": "textarea", "id": "text", "label": "Tekst" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promo grid",
+      "blocks": [
+        { "type": "hero", "settings": { "title": "Scherpe prijzen", "button_label": "Bekijk aanbiedingen" } },
+        { "type": "card", "settings": { "title": "App Only Deals" } },
+        { "type": "card", "settings": { "title": "Actie" } },
+        { "type": "card", "settings": { "title": "Professionele Haarverzorging" } },
+        { "type": "card", "settings": { "title": "Stylingproducten" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -3,6 +3,9 @@
     "skip_to_content": "Ga naar inhoud"
   },
   "sections": {
+    "announcement": {
+      "label": "Aankondigingsbalk"
+    },
     "header": {
       "announcement": "Aankondiging"
     },

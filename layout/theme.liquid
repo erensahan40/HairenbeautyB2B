@@ -35,6 +35,7 @@
   {% endstyle %}
 
   {{ 'base.css' | asset_url | stylesheet_tag }}
+  {{ 'section-announcement-bar.css' | asset_url | stylesheet_tag }}
   {{ 'component-product-card.css' | asset_url | stylesheet_tag }}
   {{ 'section-header.css' | asset_url | stylesheet_tag }}
   {{ 'section-footer.css' | asset_url | stylesheet_tag }}
@@ -47,12 +48,7 @@
 <body class="template-{{ template.name }}{% if template.suffix %} template-{{ template.name }}-{{ template.suffix }}{% endif %}">
   <a class="skip-link visually-hidden" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
 
-  {% if settings.header_show_announcement and settings.announcement_text != blank %}
-    <div class="announcement-bar" role="region" aria-label="{{ 'sections.header.announcement' | t }}">
-      <p class="announcement-bar__message">{{ settings.announcement_text }}</p>
-    </div>
-  {% endif %}
-
+  {% section 'announcement-bar' %}
   {% section 'header' %}
 
   <main id="MainContent" class="main-content" role="main" tabindex="-1">
