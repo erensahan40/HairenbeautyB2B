@@ -1,0 +1,72 @@
+<div class="cart section-cart page-width" data-section-id="{{ section.id }}">
+  <h1 class="cart__title">{{ 'cart.general.title' | t }}</h1>
+
+  {% if cart.item_count > 0 %}
+    <form action="{{ routes.cart_url }}" method="post" class="cart__form" data-cart-form>
+      <div class="cart__items">
+        <table class="cart__table">
+          <thead>
+            <tr>
+              <th scope="col">{{ 'cart.label.product' | t }}</th>
+              <th scope="col">{{ 'cart.label.price' | t }}</th>
+              <th scope="col">{{ 'cart.label.quantity' | t }}</th>
+              <th scope="col">{{ 'cart.label.total' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in cart.items %}
+              <tr class="cart__row" data-line="{{ forloop.index }}">
+                <td class="cart__cell cart__cell--product">
+                  <a href="{{ item.url }}" class="cart__product">
+                    {% if item.image %}
+                      <img src="{{ item.image | image_url: width: 120 }}" alt="{{ item.title }}" width="120" height="120" loading="lazy" class="cart__product-image">
+                    {% endif %}
+                    <div class="cart__product-info">
+                      <span class="cart__product-title">{{ item.product.title }}</span>
+                      {% unless item.variant.title == 'Default Title' %}
+                        <span class="cart__product-variant">{{ item.variant.title }}</span>
+                      {% endunless %}
+                    </div>
+                  </a>
+                </td>
+                <td class="cart__cell cart__cell--price">{{ item.final_price | money }}</td>
+                <td class="cart__cell cart__cell--quantity">
+                  <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" class="cart__quantity-input" data-line="{{ forloop.index }}" aria-label="{{ 'cart.label.quantity' | t }}">
+                </td>
+                <td class="cart__cell cart__cell--total">{{ item.final_line_price | money }}</td>
+                <td class="cart__cell cart__cell--remove">
+                  <a href="{{ item.url_to_remove }}" class="cart__remove" aria-label="{{ 'cart.general.remove' | t }}">{{ 'cart.general.remove' | t }}</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="cart__footer">
+        <div class="cart__note">
+          <label for="CartNote">{{ 'cart.general.note' | t }}</label>
+          <textarea id="CartNote" name="note" class="cart__note-input" placeholder="{{ 'cart.general.note_placeholder' | t }}">{{ cart.note }}</textarea>
+        </div>
+        <div class="cart__totals">
+          <p class="cart__subtotal"><strong>{{ 'cart.general.subtotal' | t }}:</strong> {{ cart.total_price | money }}</p>
+          <p class="cart__tax-note">{{ 'cart.general.taxes_at_checkout' | t }}</p>
+          <div class="cart__actions">
+            <button type="submit" name="update" class="button button--secondary">{{ 'cart.general.update' | t }}</button>
+            <button type="submit" name="checkout" class="button button--primary">{{ 'cart.general.checkout' | t }}</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  {% else %}
+    <p class="cart__empty">{{ 'cart.general.empty' | t }}</p>
+    <a href="{{ routes.all_products_collection_url }}" class="button button--primary">{{ 'cart.general.continue_shopping' | t }}</a>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Winkelwagen",
+  "class": "section-cart-main",
+  "settings": []
+}
+{% endschema %}

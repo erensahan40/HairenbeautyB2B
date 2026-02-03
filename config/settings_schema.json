@@ -1,0 +1,171 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Hairen Beauty B2B",
+    "theme_version": "1.0.0",
+    "theme_author": "Hairen Beauty",
+    "theme_documentation_url": "",
+    "theme_support_url": ""
+  },
+  {
+    "name": "Kleuren",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primaire kleur",
+        "default": "#1a1a2e"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary",
+        "label": "Secundaire kleur (accent)",
+        "default": "#c9a962"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Achtergrond",
+        "default": "#fafafa"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Tekstkleur",
+        "default": "#1a1a2e"
+      },
+      {
+        "type": "color",
+        "id": "color_text_muted",
+        "label": "Gedempte tekst",
+        "default": "#6b6b6b"
+      }
+    ]
+  },
+  {
+    "name": "Typografie",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Koptekst lettertype",
+        "default": "assistant_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Body lettertype",
+        "default": "assistant_n4"
+      },
+      {
+        "type": "range",
+        "id": "font_heading_scale",
+        "label": "Koptekst grootte schaal",
+        "min": 80,
+        "max": 150,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      }
+    ]
+  },
+  {
+    "name": "Header",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "header_sticky",
+        "label": "Sticky header",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "header_show_announcement",
+        "label": "Toon aankondigingsbalk",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "Aankondigingstekst",
+        "default": "Professionele haircare voor de salon — B2B prijzen & bulk bestellingen"
+      }
+    ]
+  },
+  {
+    "name": "Producten",
+    "settings": [
+      {
+        "type": "range",
+        "id": "products_per_row_desktop",
+        "label": "Producten per rij (desktop)",
+        "min": 2,
+        "max": 6,
+        "step": 1,
+        "default": 4
+      },
+      {
+        "type": "range",
+        "id": "products_per_page",
+        "label": "Producten per pagina",
+        "min": 12,
+        "max": 48,
+        "step": 12,
+        "default": 24
+      },
+      {
+        "type": "checkbox",
+        "id": "show_vendor",
+        "label": "Toon leverancier",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_quick_add",
+        "label": "Snel toevoegen knop",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Footer",
+    "settings": [
+      {
+        "type": "text",
+        "id": "footer_copyright",
+        "label": "Copyrighttekst",
+        "default": "© 2025 Hairen Beauty B2B. Alle rechten voorbehouden."
+      },
+      {
+        "type": "checkbox",
+        "id": "footer_show_payment_icons",
+        "label": "Toon betaaliconen",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "B2B",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "b2b_login_required",
+        "label": "Inloggen vereist voor prijzen (optioneel)",
+        "default": false,
+        "info": "Schakel in als prijzen alleen voor ingelogde B2B-klanten zichtbaar moeten zijn."
+      },
+      {
+        "type": "text",
+        "id": "b2b_contact_email",
+        "label": "B2B contact e-mail",
+        "default": "b2b@hairenbeauty.nl"
+      },
+      {
+        "type": "text",
+        "id": "b2b_contact_phone",
+        "label": "B2B contact telefoon",
+        "default": ""
+      }
+    ]
+  }
+]

@@ -1,0 +1,102 @@
+<div class="product section-product page-width" data-section-id="{{ section.id }}">
+  <div class="product__layout">
+    <div class="product__media">
+      <div class="product__media-list">
+        {% for media in product.media %}
+          <div class="product__media-item">
+            {% case media.media_type %}
+              {% when 'image' %}
+                <img
+                  src="{{ media | image_url: width: 900 }}"
+                  srcset="{{ media | image_url: width: 450 }} 450w,
+                          {{ media | image_url: width: 900 }} 900w"
+                  sizes="(min-width: 990px) 50vw, 100vw"
+                  alt="{{ media.alt | default: product.title | escape }}"
+                  width="900"
+                  height="{{ 900 | divided_by: media.preview_image.aspect_ratio | ceil }}"
+                  loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                >
+              {% when 'external_video', 'video', 'model' %}
+                {{ media | media_tag: image_size: '900x' }}
+            {% endcase %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="product__info">
+      {% if section.settings.show_vendor and product.vendor != blank %}
+        <p class="product__vendor"><a href="{{ product.vendor | url_for_vendor }}">{{ product.vendor }}</a></p>
+      {% endif %}
+      <h1 class="product__title">{{ product.title }}</h1>
+
+      <div class="product__price" data-product-price>
+        {% if product.price_varies %}
+          <span class="product__price-range">{{ product.price_min | money }} – {{ product.price_max | money }}</span>
+        {% else %}
+          <span class="product__price-current">{{ product.price | money }}</span>
+          {% if product.compare_at_price > product.price %}
+            <span class="product__price-compare">{{ product.compare_at_price | money }}</span>
+            <span class="product__price-save">{{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}% {{ 'products.product.off' | t }}</span>
+          {% endif %}
+        {% endif %}
+      </div>
+
+      {% if product.description != blank %}
+        <div class="product__description rte">{{ product.description }}</div>
+      {% endif %}
+
+      {% form 'product', product, id: 'product-form', class: 'product-form', data-product-form: '' %}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" data-variant-id>
+
+        {% unless product.has_only_default_variant %}
+          <div class="product-form__variants">
+            {% for option in product.options_with_values %}
+              <fieldset class="product-form__option">
+                <legend class="product-form__option-label">{{ option.name }}</legend>
+                <div class="product-form__option-values">
+                  {% for value in option.values %}
+                    <label class="product-form__option-value">
+                      <input type="radio" name="options[{{ option.name }}]" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %} data-option-input>
+                      <span>{{ value }}</span>
+                    </label>
+                  {% endfor %}
+                </div>
+              </fieldset>
+            {% endfor %}
+          </div>
+        {% endunless %}
+
+        <div class="product-form__quantity">
+          <label for="Quantity-{{ section.id }}">{{ 'products.product.quantity' | t }}</label>
+          <input type="number" id="Quantity-{{ section.id }}" name="quantity" value="1" min="1" max="99" class="product-form__quantity-input">
+        </div>
+
+        <div class="product-form__actions">
+          <button type="submit" name="add" class="button button--primary button--full product-form__submit"{% unless product.available %} disabled{% endunless %} data-add-to-cart>
+            {% if product.available %}
+              {{ 'products.product.add_to_cart' | t }}
+            {% else %}
+              {{ 'products.product.sold_out' | t }}
+            {% endif %}
+          </button>
+        </div>
+      {% endform %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product",
+  "class": "section-product-main",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Toon leverancier",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

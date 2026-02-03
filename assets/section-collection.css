@@ -1,0 +1,127 @@
+.section-collection {
+  padding-top: 2rem;
+}
+
+.collection__header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.collection__title {
+  margin-bottom: 0.5rem;
+}
+
+.collection__description {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--color-text-muted);
+}
+
+.collection__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.collection__filter-dropdown {
+  border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+}
+
+.disclosure__summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.disclosure__content {
+  padding: 1rem 0 0;
+}
+
+.collection__filter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.collection__filter-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9375rem;
+}
+
+.collection__count {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.collection__grid {
+  margin-bottom: 2rem;
+}
+
+.collection__empty {
+  text-align: center;
+  padding: 3rem;
+  color: var(--color-text-muted);
+}
+
+/* Pagination - optimized for 500+ products */
+.pagination {
+  margin-top: 2rem;
+}
+
+.pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.pagination__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 0.75rem;
+  font-weight: 500;
+  color: var(--color-text);
+  border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.pagination__link:hover {
+  background: var(--color-background);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.pagination__link--current {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+  cursor: default;
+}
+
+.pagination__link--ellipsis {
+  cursor: default;
+  border: none;
+}
+
+.pagination__link--prev,
+.pagination__link--next {
+  font-size: 0.875rem;
+}

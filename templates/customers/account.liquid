@@ -1,0 +1,44 @@
+<div class="customer customer--account page-width">
+  <h1 class="customer__title">{{ 'customer.account.title' | t }}</h1>
+  <div class="customer__account-grid">
+    <aside class="customer__sidebar">
+      <nav class="customer__nav">
+        <a href="{{ routes.account_url }}" class="customer__nav-link{% if request.path == routes.account_url %} customer__nav-link--active{% endif %}">{{ 'customer.account.details' | t }}</a>
+        <a href="{{ routes.account_addresses_url }}" class="customer__nav-link">{{ 'customer.addresses.title' | t }}</a>
+        <a href="{{ routes.account_logout_url }}" class="customer__nav-link">{{ 'customer.log_out' | t }}</a>
+      </nav>
+    </aside>
+    <div class="customer__content">
+      <h2>{{ 'customer.orders.title' | t }}</h2>
+      {% paginate customer.orders by 10 %}
+        {% if customer.orders.size > 0 %}
+          <table class="customer__orders-table">
+            <thead>
+              <tr>
+                <th>{{ 'customer.orders.order_number' | t }}</th>
+                <th>{{ 'customer.orders.date' | t }}</th>
+                <th>{{ 'customer.orders.payment_status' | t }}</th>
+                <th>{{ 'customer.orders.fulfillment_status' | t }}</th>
+                <th>{{ 'customer.orders.total' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for order in customer.orders %}
+                <tr>
+                  <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                  <td>{{ order.created_at | date: format: 'date' }}</td>
+                  <td>{{ order.financial_status_label }}</td>
+                  <td>{{ order.fulfillment_status_label }}</td>
+                  <td>{{ order.total_price | money }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p>{{ 'customer.orders.none' | t }}</p>
+        {% endif %}
+        {% if paginate.pages > 1 %}{{ paginate | default_pagination }}{% endif %}
+      {% endpaginate %}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "subtitle": "B2B Partner",
+        "title": "Professionele Haircare voor uw Salon",
+        "text": "<p>Kwaliteitsproducten tegen groothandelsprijzen. Bestel eenvoudig in bulk voor uw kapsalon of beauty business.</p>",
+        "button_label": "Bekijk collectie",
+        "content_position": "center",
+        "text_align": "center",
+        "height": 60,
+        "overlay_opacity": 40
+      }
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Populaire haircare producten",
+        "button_label": "Bekijk alles",
+        "products_to_show": 8,
+        "show_vendor": true,
+        "show_quick_add": true
+      }
+    },
+    "rich-text": {
+      "type": "rich-text",
+      "settings": {
+        "width": "medium",
+        "text_align": "center"
+      },
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Waarom bij ons bestellen?"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Als B2B-leverancier bieden we professionele haircare producten voor kapsalons en beauty professionals. Scherpe prijzen, betrouwbare levering en advies op maat.</p>"
+          }
+        }
+      },
+      "block_order": ["heading", "text"]
+    }
+  },
+  "order": ["hero", "featured-collection", "rich-text"]
+}

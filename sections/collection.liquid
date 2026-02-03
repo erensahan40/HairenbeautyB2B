@@ -1,0 +1,117 @@
+{%- paginate collection.products by section.settings.products_per_page -%}
+  <div class="collection section-collection" data-section-id="{{ section.id }}">
+    <div class="page-width">
+      <header class="collection__header">
+        <h1 class="collection__title">{{ collection.title }}</h1>
+        {% if collection.description != blank %}
+          <div class="collection__description rte">{{ collection.description }}</div>
+        {% endif %}
+      </header>
+
+      {% if section.settings.show_filters and collection.all_tags.size > 0 %}
+        <div class="collection__toolbar">
+          <div class="collection__filters">
+            <details class="disclosure collection__filter-dropdown" data-filter-drawer>
+              <summary class="disclosure__summary">
+                <span>{{ 'collections.filtering.filter_by' | t }}</span>
+              </summary>
+              <div class="disclosure__content">
+                <form class="collection__filter-form" data-collection-filters>
+                  {% for tag in collection.all_tags %}
+                    {% if current_tags contains tag %}
+                      <label class="collection__filter-label">
+                        <input type="checkbox" name="filter" value="{{ tag | handleize }}" checked>
+                        {{ tag }}
+                      </label>
+                    {% else %}
+                      <label class="collection__filter-label">
+                        <input type="checkbox" name="filter" value="{{ tag | handleize }}">
+                        {{ tag }}
+                      </label>
+                    {% endif %}
+                  {% endfor %}
+                  <button type="submit" class="button button--small">{{ 'collections.filtering.apply' | t }}</button>
+                </form>
+              </div>
+            </details>
+          </div>
+          <p class="collection__count">{{ 'collections.general.items_with_count' | t: count: collection.products_count }}</p>
+        </div>
+      {% endif %}
+
+      {% if collection.products.size > 0 %}
+        <ul class="collection__grid product-grid list-unstyled">
+          {% for product in collection.products %}
+            <li class="product-grid__item">
+              {% render 'product-card', product: product, show_vendor: section.settings.show_vendor, show_quick_add: section.settings.show_quick_add %}
+            </li>
+          {% endfor %}
+        </ul>
+
+        {% if paginate.pages > 1 %}
+          <nav class="collection__pagination pagination" aria-label="Paginatie">
+            <ul class="pagination__list list-unstyled">
+              {% if paginate.previous %}
+                <li><a href="{{ paginate.previous.url }}" class="pagination__link pagination__link--prev">{{ 'general.pagination.previous' | t }}</a></li>
+              {% endif %}
+              {% for part in paginate.parts %}
+                <li>
+                  {% if part.is_link %}
+                    <a href="{{ part.url }}" class="pagination__link">{{ part.title }}</a>
+                  {% else %}
+                    {% if part.title == paginate.current_page %}
+                      <span class="pagination__link pagination__link--current" aria-current="page">{{ part.title }}</span>
+                    {% else %}
+                      <span class="pagination__link pagination__link--ellipsis">{{ part.title }}</span>
+                    {% endif %}
+                  {% endif %}
+                </li>
+              {% endfor %}
+              {% if paginate.next %}
+                <li><a href="{{ paginate.next.url }}" class="pagination__link pagination__link--next">{{ 'general.pagination.next' | t }}</a></li>
+              {% endif %}
+            </ul>
+          </nav>
+        {% endif %}
+      {% else %}
+        <p class="collection__empty">{{ 'collections.general.no_matches' | t }}</p>
+      {% endif %}
+    </div>
+  </div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collectie",
+  "class": "section-collection-main",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Producten per pagina",
+      "min": 12,
+      "max": 48,
+      "step": 12,
+      "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Toon filters (tags)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Toon leverancier",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "Snel toevoegen",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

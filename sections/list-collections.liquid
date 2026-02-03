@@ -1,0 +1,28 @@
+<div class="list-collections page-width" data-section-id="{{ section.id }}">
+  <h1 class="list-collections__title">{{ 'collections.general.title' | t }}</h1>
+  <ul class="list-collections__grid list-unstyled">
+    {% for collection in collections %}
+      {% unless collection.handle == 'frontpage' %}
+        <li class="list-collections__item">
+          <a href="{{ collection.url }}" class="list-collections__card">
+            {% if collection.featured_image %}
+              <img src="{{ collection.featured_image | image_url: width: 600 }}" alt="{{ collection.title }}" width="600" height="{{ 600 | divided_by: collection.featured_image.aspect_ratio | ceil }}" loading="lazy">
+            {% else %}
+              {{ 'collection-1' | placeholder_svg_tag: 'list-collections__placeholder' }}
+            {% endif %}
+            <span class="list-collections__name">{{ collection.title }}</span>
+            <span class="list-collections__count">{{ collection.products_count }} {{ 'collections.general.products' | t }}</span>
+          </a>
+        </li>
+      {% endunless %}
+    {% endfor %}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "Collectieoverzicht",
+  "class": "section-list-collections",
+  "settings": []
+}
+{% endschema %}

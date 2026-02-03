@@ -1,0 +1,142 @@
+{
+  "accessibility": {
+    "skip_to_content": "Ga naar inhoud"
+  },
+  "sections": {
+    "header": {
+      "announcement": "Aankondiging"
+    },
+    "featured_collection": {
+      "empty": "Voeg een collectie toe in de theme editor."
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "In winkelwagen",
+      "sold_out": "Uitverkocht",
+      "sale": "Sale",
+      "off": "korting",
+      "quantity": "Aantal",
+      "choose_options": "Opties kiezen"
+    }
+  },
+  "collections": {
+    "general": {
+      "title": "Collecties",
+      "products": "producten",
+      "items_with_count": "{{ count }} producten",
+      "no_matches": "Geen producten gevonden. Pas filters aan."
+    },
+    "filtering": {
+      "filter_by": "Filteren",
+      "apply": "Toepassen"
+    }
+  },
+  "general": {
+    "pagination": {
+      "previous": "Vorige",
+      "next": "Volgende"
+    },
+    "404": {
+      "title": "Pagina niet gevonden",
+      "subtext": "De opgevraagde pagina kon niet worden gevonden.",
+      "link": "Naar home"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Winkelwagen",
+      "empty": "Uw winkelwagen is leeg.",
+      "continue_shopping": "Verder winkelen",
+      "update": "Bijwerken",
+      "checkout": "Afrekenen",
+      "remove": "Verwijderen",
+      "note": "Bestelnotitie",
+      "note_placeholder": "Optioneel: instructies voor uw bestelling",
+      "subtotal": "Subtotaal",
+      "taxes_at_checkout": "Btw en verzendkosten worden berekend bij het afrekenen."
+    },
+    "label": {
+      "product": "Product",
+      "price": "Prijs",
+      "quantity": "Aantal",
+      "total": "Totaal"
+    }
+  },
+  "search": {
+    "title": "Zoeken",
+    "placeholder": "Zoek producten...",
+    "submit": "Zoeken",
+    "results_with_count": "{{ count }} resultaten voor \"{{ terms }}\"",
+    "no_results": "Geen resultaten gevonden."
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Cadeaukaart",
+      "subtext": "Hier is uw cadeaukaart.",
+      "remaining_html": "{{ balance }} resterend",
+      "shop_link": "Naar de winkel"
+    }
+  },
+  "customer": {
+    "login": {
+      "title": "Inloggen",
+      "email": "E-mail",
+      "password": "Wachtwoord",
+      "forgot_password": "Wachtwoord vergeten?",
+      "sign_in": "Inloggen",
+      "new_customer": "Nieuwe klant?",
+      "register": "Registreren"
+    },
+    "register": {
+      "title": "Account aanmaken",
+      "first_name": "Voornaam",
+      "last_name": "Achternaam",
+      "email": "E-mail",
+      "password": "Wachtwoord",
+      "submit": "Aanmaken",
+      "already_account": "Heeft u al een account?"
+    },
+    "account": {
+      "title": "Mijn account",
+      "details": "Overzicht",
+      "return": "Terug naar account",
+      "orders": {
+        "title": "Bestelgeschiedenis",
+        "none": "U heeft nog geen bestellingen geplaatst.",
+        "order_number": "Bestelling",
+        "date": "Datum",
+        "payment_status": "Betaling",
+        "fulfillment_status": "Verzending",
+        "total": "Totaal"
+      }
+    },
+    "orders": {
+      "title": "Bestelling {{ name }}",
+      "date": "Datum: {{ date }}",
+      "cancelled": "Geannuleerd op",
+      "product": "Product",
+      "quantity": "Aantal",
+      "total": "Totaal",
+      "subtotal": "Subtotaal"
+    },
+    "order": {
+      "title": "Bestelling {{ name }}",
+      "date": "Geplaatst op {{ date }}",
+      "cancelled": "Deze bestelling is geannuleerd",
+      "product": "Product",
+      "quantity": "Aantal",
+      "total": "Totaal",
+      "subtotal": "Subtotaal"
+    },
+    "addresses": {
+      "title": "Adressen",
+      "add_new": "Nieuw adres",
+      "add": "Adres toevoegen",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "delete_confirm": "Weet u zeker dat u dit adres wilt verwijderen?"
+    },
+    "log_out": "Uitloggen"
+  }
+}

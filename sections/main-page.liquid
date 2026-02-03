@@ -1,0 +1,16 @@
+<div class="page-content page-width" data-section-id="{{ section.id }}">
+  <header class="page-content__header">
+    <h1 class="page-content__title">{{ page.title }}</h1>
+  </header>
+  <div class="page-content__body rte">
+    {{ page.content }}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Pagina",
+  "class": "section-main-page",
+  "settings": []
+}
+{% endschema %}

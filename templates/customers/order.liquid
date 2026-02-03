@@ -1,0 +1,29 @@
+<div class="customer customer--order page-width">
+  <p><a href="{{ routes.account_url }}" class="customer__back-link">&larr; {{ 'customer.account.return' | t }}</a></p>
+  <h1 class="customer__title">{{ 'customer.order.title' | t: name: order.name }}</h1>
+  <p>{{ 'customer.order.date' | t: date: order.created_at | date: format: 'date' }}</p>
+  {% if order.cancelled %}
+    <p class="customer__cancelled">{{ 'customer.order.cancelled' | t }} {{ order.cancelled_at | date: format: 'date' }}</p>
+  {% endif %}
+  <table class="customer__order-table">
+    <thead>
+      <tr>
+        <th>{{ 'customer.order.product' | t }}</th>
+        <th>{{ 'customer.order.quantity' | t }}</th>
+        <th>{{ 'customer.order.total' | t }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for line_item in order.line_items %}
+        <tr>
+          <td>{{ line_item.title }}{% if line_item.variant.title != 'Default Title' %} ({{ line_item.variant.title }}){% endif %}</td>
+          <td>{{ line_item.quantity }}</td>
+          <td>{{ line_item.final_line_price | money }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p><strong>{{ 'customer.order.subtotal' | t }}:</strong> {{ order.line_items_subtotal_price | money }}</p>
+  {% for discount in order.discounts %}<p>{{ discount.code }}: -{{ discount.savings | money }}</p>{% endfor %}
+  <p><strong>{{ 'customer.order.total' | t }}:</strong> {{ order.total_price | money }}</p>
+</div>

@@ -1,0 +1,31 @@
+<div class="search section-search page-width" data-section-id="{{ section.id }}">
+  <h1 class="search__title">{{ 'search.title' | t }}</h1>
+  <form action="{{ routes.search_url }}" method="get" class="search__form" role="search">
+    <input type="search" name="q" value="{{ search.terms }}" placeholder="{{ 'search.placeholder' | t }}" class="search__input" aria-label="{{ 'search.placeholder' | t }}">
+    <button type="submit" class="button button--primary">{{ 'search.submit' | t }}</button>
+  </form>
+  {% if search.performed %}
+    <p class="search__results-count">{{ 'search.results_with_count' | t: count: search.results_count, terms: search.terms }}</p>
+    {% if search.results.size > 0 %}
+      <ul class="search__grid product-grid list-unstyled">
+        {% for item in search.results %}
+          {% if item.object_type == 'product' %}
+            <li class="product-grid__item">
+              {% render 'product-card', product: item, show_vendor: true, show_quick_add: true %}
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="search__empty">{{ 'search.no_results' | t }}</p>
+    {% endif %}
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Zoeken",
+  "class": "section-search-main",
+  "settings": []
+}
+{% endschema %}

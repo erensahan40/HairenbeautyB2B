@@ -1,0 +1,21 @@
+<div class="customer customer--login page-width">
+  <div class="customer__form-wrapper">
+    <h1 class="customer__title">{{ 'customer.login.title' | t }}</h1>
+    {% form 'customer_login', class: 'customer__form' %}
+      {{ form.errors | default_errors }}
+      <div class="customer__field">
+        <label for="CustomerEmail">{{ 'customer.login.email' | t }}</label>
+        <input type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" required>
+      </div>
+      <div class="customer__field">
+        <label for="CustomerPassword">{{ 'customer.login.password' | t }}</label>
+        <input type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" required>
+      </div>
+      <a href="{{ routes.account_recover_url }}" class="customer__recover-link">{{ 'customer.login.forgot_password' | t }}</a>
+      <button type="submit" class="button button--primary button--full">{{ 'customer.login.sign_in' | t }}</button>
+    {% endform %}
+    {% if shop.customer_accounts_optional %}
+      <p class="customer__register-link">{{ 'customer.login.new_customer' | t }} <a href="{{ routes.account_register_url }}">{{ 'customer.login.register' | t }}</a></p>
+    {% endif %}
+  </div>
+</div>

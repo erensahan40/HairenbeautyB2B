@@ -1,0 +1,56 @@
+{%- liquid
+  assign show_vendor = show_vendor | default: settings.show_vendor
+  assign show_quick_add = show_quick_add | default: settings.show_quick_add
+-%}
+
+<article class="product-card" data-product-handle="{{ product.handle }}">
+  <a href="{{ product.url }}" class="product-card__link">
+    <div class="product-card__media">
+      {% if product.featured_media %}
+        <img
+          src="{{ product.featured_media | image_url: width: 600 }}"
+          srcset="{{ product.featured_media | image_url: width: 300 }} 300w,
+                  {{ product.featured_media | image_url: width: 600 }} 600w"
+          sizes="(min-width: 990px) calc((100vw - 120px) / {{ settings.products_per_row_desktop }} - 24px), (min-width: 750px) calc((100vw - 60px) / 3 - 20px), calc(100vw - 32px)"
+          alt="{{ product.featured_media.alt | default: product.title | escape }}"
+          width="600"
+          height="{{ 600 | divided_by: product.featured_media.aspect_ratio | ceil }}"
+          loading="lazy"
+          class="product-card__image"
+        >
+      {% else %}
+        <div class="product-card__placeholder">{{ 'product-1' | placeholder_svg_tag: 'placeholder' }}</div>
+      {% endif %}
+      {% if product.compare_at_price > product.price %}
+        <span class="product-card__badge product-card__badge--sale">{{ 'products.product.sale' | t }}</span>
+      {% endif %}
+    </div>
+    <div class="product-card__info">
+      {% if show_vendor and product.vendor != blank %}
+        <p class="product-card__vendor">{{ product.vendor }}</p>
+      {% endif %}
+      <h3 class="product-card__title">{{ product.title }}</h3>
+      <div class="product-card__price">
+        {% if product.price_varies %}
+          <span class="product-card__price-range">{{ product.price_min | money }} – {{ product.price_max | money }}</span>
+        {% else %}
+          <span class="product-card__price-current">{{ product.price | money }}</span>
+          {% if product.compare_at_price > product.price %}
+            <span class="product-card__price-compare">{{ product.compare_at_price | money }}</span>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </a>
+  {% if show_quick_add and product.available and product.variants.size == 1 %}
+    <div class="product-card__quick-add">
+      <button type="button" class="button button--secondary button--small product-card__quick-add-btn" data-quick-add="{{ product.variants.first.id }}" data-product-url="{{ product.url }}">
+        {{ 'products.product.add_to_cart' | t }}
+      </button>
+    </div>
+  {% elsif show_quick_add and product.available %}
+    <div class="product-card__quick-add">
+      <a href="{{ product.url }}" class="button button--secondary button--small">{{ 'products.product.choose_options' | t }}</a>
+    </div>
+  {% endif %}
+</article>

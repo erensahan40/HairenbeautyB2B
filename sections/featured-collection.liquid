@@ -1,0 +1,90 @@
+{%- assign collection = collections[section.settings.collection] -%}
+
+<div class="featured-collection section-featured-collection" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <header class="featured-collection__header">
+      {% if section.settings.title != blank %}
+        <h2 class="featured-collection__title">{{ section.settings.title }}</h2>
+      {% endif %}
+      {% if section.settings.subtitle != blank %}
+        <p class="featured-collection__subtitle">{{ section.settings.subtitle }}</p>
+      {% endif %}
+      {% if section.settings.button_label != blank and collection.url != blank %}
+        <a href="{{ collection.url }}" class="button button--secondary">{{ section.settings.button_label }}</a>
+      {% endif %}
+    </header>
+
+    {% if collection != blank and collection.products.size > 0 %}
+      <ul class="featured-collection__grid product-grid list-unstyled">
+        {% assign product_limit = section.settings.products_to_show | default: 8 %}
+        {% for product in collection.products limit: product_limit %}
+          <li class="product-grid__item">
+            {% render 'product-card', product: product, show_vendor: section.settings.show_vendor, show_quick_add: section.settings.show_quick_add %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="featured-collection__empty">{{ 'sections.featured_collection.empty' | t }}</p>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Uitgelichte collectie",
+  "class": "section-featured-collection",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collectie"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titel",
+      "default": "Populaire producten"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitel"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Knoptekst",
+      "default": "Bekijk alles"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Aantal producten",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Toon leverancier",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "Snel toevoegen",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Uitgelichte collectie",
+      "settings": {
+        "title": "Populaire haircare producten"
+      }
+    }
+  ]
+}
+{% endschema %}

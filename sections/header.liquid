@@ -1,0 +1,107 @@
+{%- liquid
+  assign logo_width = section.settings.logo_width | default: 180
+  assign menu = section.settings.menu
+-%}
+
+<header class="header{% if settings.header_sticky %} header--sticky{% endif %}" data-section-id="{{ section.id }}">
+  <div class="header__inner page-width">
+    <a href="{{ routes.root_url }}" class="header__logo" aria-label="{{ shop.name }}">
+      {% if section.settings.logo != blank %}
+        <img
+          src="{{ section.settings.logo | image_url: width: logo_width }}"
+          alt="{{ section.settings.logo.alt | default: shop.name }}"
+          width="{{ section.settings.logo.width }}"
+          height="{{ section.settings.logo.height }}"
+          loading="eager"
+          style="max-width: {{ logo_width }}px;"
+        >
+      {% else %}
+        <span class="header__logo-text">{{ shop.name }}</span>
+      {% endif %}
+    </a>
+
+    <nav class="header__nav" aria-label="Hoofdnavigatie">
+      <ul class="header__menu list-unstyled">
+        {% for link in linklists[menu].links %}
+          <li class="header__menu-item{% if link.links != blank %} has-dropdown{% endif %}">
+            <a href="{{ link.url }}" class="header__link{% if link.active %} header__link--active{% endif %}">
+              {{ link.title }}
+            </a>
+            {% if link.links != blank %}
+              <ul class="header__dropdown list-unstyled">
+                {% for child in link.links %}
+                  <li>
+                    <a href="{{ child.url }}" class="header__dropdown-link">{{ child.title }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      {% if shop.customer_accounts_enabled %}
+        <a href="{{ routes.account_url }}" class="header__icon-link" aria-label="Account">
+          {% render 'icon-account' %}
+          <span class="visually-hidden">Account</span>
+        </a>
+      {% endif %}
+      <a href="{{ routes.cart_url }}" class="header__icon-link header__cart-link" aria-label="Winkelwagen">
+        {% render 'icon-cart' %}
+        <span class="header__cart-count" data-cart-count>{{ cart.item_count }}</span>
+        <span class="visually-hidden">Winkelwagen ({{ cart.item_count }} items)</span>
+      </a>
+    </div>
+
+    <button type="button" class="header__mobile-toggle" aria-label="Menu openen" data-mobile-menu-toggle>
+      {% render 'icon-menu' %}
+    </button>
+  </div>
+
+  <div class="header__mobile-drawer" data-mobile-drawer aria-hidden="true">
+    <div class="header__mobile-inner">
+      <button type="button" class="header__mobile-close" aria-label="Menu sluiten" data-mobile-menu-close>
+        {% render 'icon-close' %}
+      </button>
+      <nav class="header__mobile-nav">
+        {% for link in linklists[menu].links %}
+          <a href="{{ link.url }}" class="header__mobile-link">{{ link.title }}</a>
+        {% endfor %}
+      </nav>
+      <a href="{{ routes.account_url }}" class="header__mobile-link">Mijn account</a>
+      <a href="{{ routes.cart_url }}" class="header__mobile-link">Winkelwagen ({{ cart.item_count }})</a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo breedte",
+      "min": 80,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 180
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}
